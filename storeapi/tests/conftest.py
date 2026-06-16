@@ -3,11 +3,10 @@ import pytest
 
 from typing import Generator, AsyncGenerator
 from fastapi.testclient import TestClient
-from httpx import AsyncClient, ASGITransport
+from httpx2 import AsyncClient, ASGITransport
 
 from main import app
-from database import database
-from routes.post import post_table, comment_table
+from database import database, user_table
 
 os.environ["ENV_STATE"] = "test"
 
@@ -36,3 +35,13 @@ async def async_client(client) -> AsyncGenerator:
     async with AsyncClient(transport=transport, base_url=client.base_url) as ac:
         print("Setting up AsyncClient")
         yield ac
+
+
+@pytest.fixture()
+async def registered_user(async_client: AsyncClient) -> dict:
+    user_details = {"email": "test@example.net", "password": "1234"}
+    await async_client.post("/users/register", json=user_details)
+    query = user_table.select().where(user_table.c.email == user_details["email"])
+    user = await database.fetch_one(query)
+    user_details["id"] = user.id
+    return user_details

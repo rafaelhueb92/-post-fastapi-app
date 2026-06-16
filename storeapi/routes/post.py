@@ -1,8 +1,12 @@
+import logging
+
 from fastapi import APIRouter, HTTPException
 from models.post import UserPost, UserPostIn, Comment, CommentIn
 from database import post_table, comment_table, database
 
 router = APIRouter()
+
+logger = logging.getLogger(__name__)
 
 
 async def find_post(post_id: int) -> UserPost | None:
@@ -12,7 +16,13 @@ async def find_post(post_id: int) -> UserPost | None:
 
 @router.get("/", response_model=list[UserPost])
 async def get_posts():
+
+    logger.info("Getting all posts!")
+
     query = post_table.select()
+
+    logger.debug(query)
+
     return await database.fetch_all(query)
 
 

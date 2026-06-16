@@ -61,7 +61,7 @@ def get_config(env_state: str) -> GlobalConfig:
     return configs.get(env_state, GlobalConfig)()
 
 
-BASE_CONFIG = BaseConfig().ENV_STATE
+BASE_CONFIG = "test" if not BaseConfig().ENV_STATE else BaseConfig().ENV_STATE
 print(f"Loading configuration... ENV_STATE={BASE_CONFIG}")
 config = get_config(BASE_CONFIG or "dev")
 print(f"Configuration loaded: {config}")

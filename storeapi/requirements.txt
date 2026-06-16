@@ -31,3 +31,11 @@ starlette==1.2.1
 typing-inspection==0.4.2
 typing_extensions==4.15.0
 uvicorn==0.48.0
+rich
+asgi-correlation-id
+python-json-logger
+logtail-python
+python-jose
+python-multipart
+passlib[bcrypt]
+httpx2

@@ -19,6 +19,14 @@ post_table = Table(
     Column(name="body", type_=String, nullable=False),
 )
 
+user_table = Table(
+    "users",
+    metadata,
+    Column("id", Integer, primary_key=True),
+    Column("email", String, unique=True),
+    Column("password", String),
+)
+
 comment_table = Table(
     "comments",
     metadata,
